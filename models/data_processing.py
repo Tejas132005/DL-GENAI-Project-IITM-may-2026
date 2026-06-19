@@ -8,6 +8,7 @@ import warnings
 warnings.filterwarnings('ignore')
 
 from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.preprocessing import LabelEncoder
 
 train = pd.read_csv('../datasets/train.csv')
 test = pd.read_csv('../datasets/test.csv')
@@ -121,3 +122,10 @@ def modified_test_dataset():
     
 
 test_transformed = modified_test_dataset()
+
+
+# Label Encoding for XGBoost
+
+x = train.drop(columns=['answer'])
+y = train['answer']
+y_encoded = LabelEncoder().fit_transform(y)
