@@ -1,2 +1,6 @@
 scikit-learn
 xgboost
+seaborn
+matplotlib
+numpy
+pandas

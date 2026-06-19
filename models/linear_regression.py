@@ -1,14 +1,13 @@
 from sklearn.linear_model import LogisticRegression
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
-
 import warnings
 warnings.filterwarnings('ignore')
+import os
 
-train = pd.read_csv('../datasets/train.csv')
-test = pd.read_csv('../datasets/test.csv')
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+train = pd.read_csv(os.path.join(BASE_DIR, 'datasets', 'train.csv'))
+test = pd.read_csv(os.path.join(BASE_DIR, 'datasets', 'test.csv'))
 
 from data_processing import x_transformed, y, test_transformed
 
@@ -27,12 +26,11 @@ def train_lr(x, y, test, model_lr):
     
     return preds
 
-# get the class labels from the models
-class_labels = model_lr.classes_
+
 
 def get_top_n_predictions(prob, labels, n=3):
     # Get the indices that would sort the probabilities in descending order
-    top_n_indices = np.argsort(prob, axis=1)[::-1][:n]
+    top_n_indices = np.argsort(prob)[::-1][:n]
     
     # Get the correspoding labels
     top_n_labels = [labels[i] for i in top_n_indices]
@@ -42,6 +40,10 @@ def get_top_n_predictions(prob, labels, n=3):
 
 # Get top 3 labels
 preds = train_lr(x_transformed, y, test_transformed, model_lr)
+
+# get the class labels from the models
+class_labels = model_lr.classes_ 
+
 top_3_pred = [get_top_n_predictions(row, class_labels) for row in preds]
 
 

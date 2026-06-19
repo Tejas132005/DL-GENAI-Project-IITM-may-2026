@@ -1,8 +1,8 @@
-from sqlalchemy import column
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+import os
 
 import warnings
 warnings.filterwarnings('ignore')
@@ -10,8 +10,10 @@ warnings.filterwarnings('ignore')
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import LabelEncoder
 
-train = pd.read_csv('../datasets/train.csv')
-test = pd.read_csv('../datasets/test.csv')
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+train = pd.read_csv(os.path.join(BASE_DIR, 'datasets', 'train.csv'))
+test = pd.read_csv(os.path.join(BASE_DIR, 'datasets', 'test.csv'))
 
 tfidf = TfidfVectorizer()
 
@@ -128,4 +130,5 @@ test_transformed = modified_test_dataset()
 
 x = train.drop(columns=['answer'])
 y = train['answer']
-y_encoded = LabelEncoder().fit_transform(y)
+le = LabelEncoder()
+y_encoded = le.fit_transform(y)

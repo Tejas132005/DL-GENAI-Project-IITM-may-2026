@@ -2,13 +2,14 @@ import numpy as np
 import pandas as pd
 import warnings
 warnings.filterwarnings('ignore')
+import os
 
-train = pd.read_csv('../datasets/train.csv')
-test = pd.read_csv('../datasets/test.csv')
+from data_processing import x_transformed, y_encoded, test_transformed, le
+from xgboost import XGBClassifier
 
-from data_processing import x_transformed, y_encoded, test_transformed
-from sklearn.preprocessing import LabelEncoder
-from xgboost import XGBClassifier 
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+train = pd.read_csv(os.path.join(BASE_DIR, 'datasets', 'train.csv'))
+test = pd.read_csv(os.path.join(BASE_DIR, 'datasets', 'test.csv'))
 
 # Initialie the model
 xgb_model = XGBClassifier(
@@ -31,22 +32,16 @@ def train_xgboost():
     return preds
 
 
-# train the model
-xgb_model = train_xgboost()
-
-
 # Function to get top n predictions
-def get_top_n_predictions(prob, lab, n=3):
-    top_n_ind = np.argsort[::-1][:n]
+def get_top_n_predictions(prob, lab, n=3): 
+    top_n_ind = np.argsort(prob)[::-1][:n]
     top_n_labels = [lab[i] for i in top_n_ind]
     return ' '.join(top_n_labels)
 
 
-class_labels_xgb = LabelEncoder.classes_
-
-
 # Get top 3 labels
 preds = train_xgboost()
+class_labels_xgb = le.classes_
 top_3_pred = [get_top_n_predictions(row, class_labels_xgb) for row in preds]
 
 
