@@ -17,6 +17,8 @@ test = pd.read_csv(os.path.join(BASE_DIR, 'datasets', 'test.csv'))
 
 tfidf = TfidfVectorizer()
 
+train = train.drop_duplicates(subset=['prompt'])
+
 # train modification function
 def modified_train_dataset():
     """ 
@@ -131,4 +133,4 @@ test_transformed = modified_test_dataset()
 x = train.drop(columns=['answer'])
 y = train['answer']
 le = LabelEncoder()
-y_encoded = le.fit_transform(y)
+y_encoded = le.fit_transform(y) 

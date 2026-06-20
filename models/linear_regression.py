@@ -9,6 +9,8 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 train = pd.read_csv(os.path.join(BASE_DIR, 'datasets', 'train.csv'))
 test = pd.read_csv(os.path.join(BASE_DIR, 'datasets', 'test.csv'))
 
+train = train.drop_duplicates(subset=['prompt'])
+
 from data_processing import x_transformed, y, test_transformed
 
 # initialize the model
