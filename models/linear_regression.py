@@ -54,7 +54,7 @@ submission = pd.DataFrame({
     'ID': test['id'], 
     'Prediction':top_3_pred
     })
-
+print(submission.head())
 
 # save submission file
 submission.to_csv('submission_lr.csv', index=False)
