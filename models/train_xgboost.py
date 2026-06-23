@@ -28,8 +28,8 @@ def train_xgboost():
     # Fit the model
     xgb_model.fit(x_transformed, y_encoded)
 
-    # Predict 
-    preds = xgb_model.predict(test_transformed)
+    # Predict probabilities
+    preds = xgb_model.predict_proba(test_transformed)
 
     return preds
 
@@ -55,6 +55,7 @@ submission = pd.DataFrame({
 
 
 # save submission file
+print(submission.head())
 submission.to_csv('submission_xgb.csv', index=False)
 
 print("Submission file of XGBoost Classfier created successfully!")

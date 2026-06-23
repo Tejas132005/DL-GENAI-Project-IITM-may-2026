@@ -28,7 +28,7 @@ def modified_train_dataset():
     x = train.drop(columns=['answer'])
     y = train['answer']
 
-    all_cols_data = pd.concat([x['prompt'], x['A'], x['B'], x['C'], x['D'], x['E']], axis=1)
+    all_cols_data = pd.concat([x['prompt'], x['A'], x['B'], x['C'], x['D'], x['E']], axis=0)
     tfidf.fit(all_cols_data)
     
     prompt_features = tfidf.transform(x['prompt'])
