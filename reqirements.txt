@@ -4,3 +4,7 @@ seaborn
 matplotlib
 numpy
 pandas
+transformers 
+datasets 
+accelerate 
+evaluate
