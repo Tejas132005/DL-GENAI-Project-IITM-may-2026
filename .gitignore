@@ -1,1 +1,5 @@
 .env
+*.log
+*.csv
+results/
+__pycache__/

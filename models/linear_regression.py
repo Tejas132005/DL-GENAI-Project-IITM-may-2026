@@ -1,9 +1,25 @@
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, f1_score
 import numpy as np
 import pandas as pd
 import warnings
 warnings.filterwarnings('ignore')
 import os
+import wandb
+
+
+# Start Experiment
+wandb.init(
+    project='Dl-GenAI-Project',
+    name="Logistic Regression Model"
+)
+
+# Log hyperparameters
+wandb.config({
+    'model': 'logistic_regression',
+    'max_iter': 1000,
+    'random_state': 42
+})
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 train = pd.read_csv(os.path.join(BASE_DIR, 'datasets', 'train.csv'))
@@ -23,6 +39,17 @@ def train_lr(x, y, test, model_lr):
     
     # fit the model
     model_lr.fit(x,y)
+    
+    # Calculate training accuracy and f1 score
+    y_pred = model_lr.predict(x)
+    accuracy = accuracy_score(y, y_pred)
+    f1 = f1_score(y, y_pred, average='weighted')
+    
+    wandb.log({
+        'accuracy': accuracy,
+        'f1_score': f1
+    })
+
     # predict 
     preds = model_lr.predict_proba(test)
     

@@ -3,7 +3,25 @@ import numpy as np
 import torch 
 from datasets import Dataset
 import os
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import accuracy_score, f1_score
+import wandb
+from sklearn.model_selection import train_test_split
+
+# Set environment variable
+os.environ["WANDB_PROJECT"] = "Dl-GenAI-Project"
+
+# Start Experiment
+wandb.init(
+    project="Dl-GenAI-Project",
+    name="DistilBERT Model"
+)
+
+# Log hyperparameters
+wandb.config({
+    'model': 'distilbert-base-uncased',
+    'epochs': 4,
+    'learning_rate': 3e-5
+})
 
 from transformers import (
     AutoTokenizer,
@@ -61,8 +79,6 @@ print('Mapping done....')
 
 
 # Train Validation Split
-from sklearn.model_selection import train_test_split
-
 train_data, val_data = train_test_split(
     train_df,
     test_size=0.2,
@@ -121,7 +137,7 @@ training_args = TrainingArguments(
     eval_strategy="epoch",
     save_strategy="epoch",
     load_best_model_at_end=True,
-    report_to="none"
+    report_to="wandb"
 )
 print('Trainig arguments created')
 
@@ -130,8 +146,13 @@ print('Trainig arguments created')
 def compute_metrics(pred):
     logits, labels = pred
     preds = np.argmax(logits, axis=1)
+    
+    accuracy = accuracy_score(labels, preds)
+    f1 = f1_score(labels, preds, average='weighted')
+    
     return {
-        "accuracy": accuracy_score(labels, preds)
+        "accuracy": accuracy,
+        "f1_score": f1
     }
 print('Computed Metrics')
 
