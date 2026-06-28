@@ -10,12 +10,12 @@ import wandb
 
 # Start Experiment
 wandb.init(
-    project='Dl-GenAI-Project',
+    project = '24F3002608-t22026',
     name="Logistic Regression Model"
 )
 
 # Log hyperparameters
-wandb.config({
+wandb.config.update({
     'model': 'logistic_regression',
     'max_iter': 1000,
     'random_state': 42
@@ -87,3 +87,5 @@ print(submission.head())
 submission.to_csv('submission_lr.csv', index=False)
 
 print("Submission file of Logistic Regression created successfully!")
+
+wandb.finish()

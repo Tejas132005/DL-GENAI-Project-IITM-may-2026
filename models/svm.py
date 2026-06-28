@@ -9,12 +9,12 @@ import wandb
 
 # Start Experiment
 wandb.init(
-    project='Dl-GenAI-Project',
+    project = '24F3002608-t22026',
     name="SVM Model"
 )
 
 # Log hyperparameters
-wandb.config({
+wandb.config.update({
     'model': 'svm',
     'kernel': 'linear',
     'probability': True,
@@ -80,3 +80,5 @@ submission = pd.DataFrame({
 })
 
 print(submission.head())
+
+wandb.finish()

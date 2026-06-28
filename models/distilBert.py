@@ -12,12 +12,12 @@ os.environ["WANDB_PROJECT"] = "Dl-GenAI-Project"
 
 # Start Experiment
 wandb.init(
-    project="Dl-GenAI-Project",
+    project = '24F3002608-t22026',
     name="DistilBERT Model"
 )
 
 # Log hyperparameters
-wandb.config({
+wandb.config.update({
     'model': 'distilbert-base-uncased',
     'epochs': 4,
     'learning_rate': 3e-5
@@ -208,3 +208,5 @@ print(submission.head())
 
 submission.to_csv('submission_distilBERT.csv', index=False)
 print("Submission file uploaded successfully")
+
+wandb.finish()
