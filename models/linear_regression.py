@@ -30,27 +30,56 @@ train = train.drop_duplicates(subset=['prompt'])
 from data_processing import x_transformed, y, test_transformed
 
 # initialize the model
-model_lr = LogisticRegression(max_iter=1000, random_state=42)
+model_lr = LogisticRegression(max_iter=1000, C=0.01, random_state=42)
 
+
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score, confusion_matrix
 
 # Function to train the model
 def train_lr(x, y, test, model_lr):
     """ Train the model with given data and return the predictions """
     
-    # fit the model
-    model_lr.fit(x,y)
+    # Split into train and validation sets to prevent training/testing on the same data
+    X_train, X_val, y_train, y_val = train_test_split(x, y, test_size=0.2, random_state=42)
     
-    # Calculate training accuracy and f1 score
-    y_pred = model_lr.predict(x)
-    accuracy = accuracy_score(y, y_pred)
-    f1 = f1_score(y, y_pred, average='weighted')
+    # fit the model on training data
+    model_lr.fit(X_train, y_train)
+    
+    # Calculate metrics on the validation set (preventing 1.0 accuracy from data leakage)
+    y_pred = model_lr.predict(X_val)
+    
+    accuracy = accuracy_score(y_val, y_pred)
+    f1 = f1_score(y_val, y_pred, average='weighted')
+    precision = precision_score(y_val, y_pred, average='weighted', zero_division=0)
+    recall = recall_score(y_val, y_pred, average='weighted', zero_division=0)
+    conf_matrix = confusion_matrix(y_val, y_pred)
+    
+    print("=== DEBUG STATEMENTS ===")
+    print("Shape of train dataset (X_train):", X_train.shape)
+    print("Shape of test dataset (X_val):", X_val.shape)
+    print("Sample values of y_train:\n", y_train.head())
+    print("Sample values of y_test:\n", y_val.head())
+    print("Sample predictions:\n", y_pred[:5])
+    print("Unique predicted values:", np.unique(y_pred))
+    print("Confusion Matrix:\n", conf_matrix)
+    print("Accuracy:", accuracy)
+    print("Precision:", precision)
+    print("Recall:", recall)
+    print("F1-score:", f1)
+    print("MAE: N/A (Classification task)")
+    print("RMSE: N/A (Classification task)")
+    print("R²: N/A (Classification task)")
+    print("========================")
     
     wandb.log({
         'accuracy': accuracy,
-        'f1_score': f1
+        'f1_score': f1,
+        'precision': precision,
+        'recall': recall
     })
 
-    # predict 
+    # predict on true test set
     preds = model_lr.predict_proba(test)
     
     return preds
@@ -88,4 +117,4 @@ submission.to_csv('submission_lr.csv', index=False)
 
 print("Submission file of Logistic Regression created successfully!")
 
-wandb.finish()
+wandb.finish() 
