@@ -153,11 +153,11 @@ def compute_metrics(pred):
     return {
         "accuracy": accuracy,
         "f1_score": f1
-    }
-print('Computed Metrics')
+    } 
+print('Computed Metrics') 
 
 # Trainer 
-print('Trainer Called')
+print('Trainer Called') 
 trainer = Trainer(
     model=model,
     args=training_args,
